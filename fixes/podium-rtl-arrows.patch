@@ -1,0 +1,41 @@
+--- a/src/index.html
++++ b/src/index.html
+@@ -195,6 +195,9 @@
+         .podium-track { display: flex; transition: transform .45s ease; }
+         .podium-card { flex: 0 0 100%; padding: 22px 20px 20px; background: rgba(36,21,16,.94); border: 1px solid rgba(201,166,107,.4); border-radius: 20px; direction: ltr; }
+         body[data-lang="ar"] .podium-card { direction: rtl; }
++        /* Arabic: cards run right-to-left, and the chevrons mirror so each arrow points the way its button moves the slide */
++        body[data-lang="ar"] .podium-track { direction: rtl; }
++        body[data-lang="ar"] .podium-nav i { transform: scaleX(-1); }
+         .podium-card h3 { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; text-align: center; color: var(--page-gold); }
+         .podium-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+         .podium-card li { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.05); }
+@@ -1629,7 +1632,7 @@
+             function go(n, user) {
+                 if (!rounds.length) return;
+                 i = (n + rounds.length) % rounds.length;
+-                track.style.transform = 'translateX(' + (-100 * i) + '%)';
++                track.style.transform = 'translateX(' + ((ar() ? 100 : -100) * i) + '%)';
+                 [...dots.children].forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+                 if (user) restart();
+             }
+@@ -1671,15 +1674,16 @@
+             document.addEventListener('keydown', (e) => {
+                 if (!modal.classList.contains('open')) return;
+                 if (e.key === 'Escape') close();
+-                if (e.key === 'ArrowLeft') go(i - 1, true);
+-                if (e.key === 'ArrowRight') go(i + 1, true);
++                const step = ar() ? -1 : 1;   // in Arabic the left arrow means "next"
++                if (e.key === 'ArrowLeft') go(i - step, true);
++                if (e.key === 'ArrowRight') go(i + step, true);
+             });
+             view.addEventListener('mouseenter', () => { paused = true; stop(); });
+             view.addEventListener('mouseleave', () => { paused = false; restart(); });
+             view.addEventListener('focusin', () => { paused = true; stop(); });
+             let x0 = null;   // swipe
+             view.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+-            view.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1), true); x0 = null; });
++            view.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + ((dx < 0) !== ar() ? 1 : -1), true); x0 = null; });
+         })();
+ 
+         /* Latest results: show one round at a time, podium first, with the full field progressively disclosed. */
