@@ -200,8 +200,8 @@
     <h1>نتائج البطولات</h1>
     <div class="sub">Tournament results</div>
     <div class="stats" aria-label="Summary">
-      <div class="stat"><b>33</b><span>جولة · Rounds</span></div>
-      <div class="stat"><b>551</b><span>مشاركة · Entries</span></div>
+      <div class="stat"><b>33</b><span>الأشواط · Rounds</span></div>
+      <div class="stat"><b>551</b><span>المشاركات · Entries</span></div>
       <div class="stat"><b>2027</b><span>الموسم · Season</span></div>
     </div>
   </header>
@@ -389,7 +389,7 @@
         // every position after the podium (mugshots and cameras included, where there are some), without leaving the page
         if (r.rows.length > 3) {
           const more = el('details', 'allpos');
-          more.append(el('summary', '', 'كل المراكز · All positions (' + r.rows.length + ')'));
+          more.append(el('summary', '', 'جميع المراكز · All positions (' + r.rows.length + ')'));
           const pl = el('ul', 'poslist');
           for (const x of r.rows.slice(3)) pl.append(posItem(x));
           more.append(pl);
