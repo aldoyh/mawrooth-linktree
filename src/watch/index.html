@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241510">
+<title>المشاهدة · Watch | اللجنة البحرينية لرياضات الموروث الشعبي</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+  :root { --deep:#241510; --panel:rgba(36,21,16,.78); --gold:#C9A66B; --cream:#F7ECD9; --muted:#d9c9a8; --line:rgba(201,166,107,.32); }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:Cairo,"Segoe UI",system-ui,sans-serif; color:var(--cream); line-height:1.65;
+         background:radial-gradient(ellipse 80% 50% at 50% 0%, #5a3320 0%, rgba(90,51,32,0) 70%), linear-gradient(180deg,#2b1811 0%,#1b0f0a 100%) fixed; }
+  main { max-width:860px; margin:0 auto; padding:20px 16px 56px; }
+  a { color:var(--gold); }
+  :focus-visible { outline:3px solid rgba(247,236,217,.75); outline-offset:2px; }
+  .back { display:inline-flex; align-items:center; gap:6px; margin-bottom:14px; padding:7px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.92rem; color:var(--cream); background:var(--panel); border:1px solid var(--line); }
+  .back:hover { background:var(--gold); color:var(--deep); }
+  h1 { margin:6px 0 2px; font-size:clamp(1.4rem,4.5vw,2rem); font-weight:800; }
+  .en { direction:ltr; color:var(--gold); font-weight:600; }
+  .card { margin-top:16px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); }
+  .badge { display:inline-block; background:var(--gold); color:var(--deep); border-radius:999px; padding:2px 14px; font-size:.85rem; font-weight:700; }
+  .status { margin:8px 0 0; color:var(--muted); font-size:.92rem; }
+  .frame { position:relative; width:100%; aspect-ratio:16 / 9; margin-top:12px; }
+  .frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:14px; }
+  .poster { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; border-radius:14px; overflow:hidden; cursor:pointer; background:#140b08; }
+  .poster img { width:100%; height:100%; object-fit:cover; display:block; }
+  .play { position:absolute; inset:0; margin:auto; width:68px; height:48px; border-radius:14px; background:#b3261e; box-shadow:0 6px 20px rgba(0,0,0,.5); }
+  .play::after { content:""; position:absolute; inset:0; margin:auto; width:0; height:0; border-left:18px solid #fff; border-top:11px solid transparent; border-bottom:11px solid transparent; transform:translateX(2px); }
+  .poster:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/results">→ العودة إلى النتائج · Back to results</a>
+  <h1>المشاهدة</h1>
+  <div class="en">Watch</div>
+
+  <section id="run" class="card" hidden>
+    <span class="badge">الشوط · The run</span>
+    <p class="status"><span id="stamp"></span> <a id="yt" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>
+    <div class="frame" id="run-frame"><button type="button" class="poster" id="poster" aria-label="تشغيل الشوط · Play the run"><img id="poster-img" alt="" width="480" height="360"><span class="play" aria-hidden="true"></span></button></div>
+  </section>
+
+  <section id="stream" class="card" hidden>
+    <span class="badge">البث · Stream</span>
+    <p class="status">أحدث ما نشرته القناة، وهو البث المباشر عندما تكون على الهواء. · The channel's newest video, which is its live broadcast whenever it is on air. <a href="https://www.youtube.com/@mawroothbh/live" target="_blank" rel="noopener">YouTube ↗</a></p>
+    <div class="frame"><iframe id="stream-main" title="البث المباشر · Live stream" data-src="https://www.youtube.com/embed/live_stream?channel=UCFrRCIQZAWVUr2ulteL32Rg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  </section>
+
+  <section id="previous" class="card" hidden>
+    <span class="badge">البث السابق · Previous stream</span>
+    <p class="status">الفيديو الذي سبق أحدث بث على القناة، ويليه الأقدم. · The video before the newest one, then earlier ones.</p>
+    <div class="frame"><iframe id="stream-previous" title="البث السابق · Previous stream" data-src="https://www.youtube.com/embed/videoseries?list=UUFrRCIQZAWVUr2ulteL32Rg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  </section>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var v = q.get('v'), t = parseInt(q.get('t'), 10);
+  var show = function (id) { document.getElementById(id).hidden = false; };
+  // /watch?v=<11-char YouTube id>&t=<seconds>: one run, started at its moment. Anything else shows the channel's streams.
+  if (v && /^[\w-]{11}$/.test(v)) {
+    var start = t > 0 ? t : 0;
+    // a poster first: the page is light and fast on a phone, and the tap that starts the player is also what iOS needs to autoplay
+    var poster = document.getElementById('poster');
+    document.getElementById('poster-img').src = 'https://i.ytimg.com/vi/' + v + '/hqdefault.jpg';
+    poster.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.title = 'الشوط · The run';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.src = 'https://www.youtube.com/embed/' + v + '?rel=0&autoplay=1&playsinline=1&start=' + start;
+      document.getElementById('run-frame').replaceChildren(f);
+    });
+    document.getElementById('yt').href = 'https://www.youtube.com/watch?v=' + v + (start ? '&t=' + start + 's' : '');
+    if (start) {
+      var h = Math.floor(start / 3600), m = Math.floor(start % 3600 / 60), s = start % 60, p = function (n) { return String(n).padStart(2, '0'); };
+      document.getElementById('stamp').textContent = '▶ ' + (h ? h + ':' + p(m) : m) + ':' + p(s);
+    }
+    show('run');
+    return;
+  }
+  show('stream'); show('previous');
+  // the stream players are only loaded when they are shown (a run view stays light)
+  ['stream-main', 'stream-previous'].forEach(function (id) { var f = document.getElementById(id); f.src = f.getAttribute('data-src'); });
+  fetch('/api/latest', { headers: { accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.videoId) return;
+      var f = document.getElementById('stream-main');
+      f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(d.videoId) + '?rel=0';
+      if (d.title) f.title = d.title;
+      var b = document.getElementById('stream-previous');
+      if (d.previous && d.previous.videoId) { b.src = 'https://www.youtube.com/embed/' + encodeURIComponent(d.previous.videoId) + '?rel=0'; if (d.previous.title) b.title = d.previous.title; }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

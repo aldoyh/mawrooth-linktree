@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#241510">
+<title>رفع نتائج · Upload results</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+  :root { --deep:#241510; --panel:rgba(36,21,16,.8); --gold:#C9A66B; --cream:#F7ECD9; --sand:#E7C9A0; --muted:#d9c9a8; --line:rgba(201,166,107,.35); --ok:#7fd18b; --warn:#f0b35a; --bad:#ff8d7a; }
+  * { box-sizing:border-box; }
+  html { background:#1b0f0a; }
+  body { margin:0; min-height:100vh; font-family:Cairo,"Segoe UI",system-ui,sans-serif; color:var(--cream); line-height:1.65;
+         background:radial-gradient(ellipse 80% 50% at 50% 0%, #5a3320 0%, rgba(90,51,32,0) 70%), linear-gradient(180deg,#2b1811,#1b0f0a) fixed; }
+  main { max-width:760px; margin:0 auto; padding:20px 16px 56px; }
+  a { color:var(--gold); }
+  :focus-visible { outline:3px solid rgba(247,236,217,.75); outline-offset:2px; }
+  .back { display:inline-block; margin-bottom:14px; padding:7px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.92rem; color:var(--cream); background:var(--panel); border:1px solid var(--line); }
+  h1 { margin:0 0 4px; font-size:1.7rem; font-weight:800; } .sub { direction:ltr; color:var(--gold); margin:0 0 18px; }
+  .card { padding:18px; border-radius:20px; background:var(--panel); border:1px solid var(--line); margin-bottom:14px; }
+  label { display:block; font-weight:700; margin-bottom:6px; } label small { font-weight:400; color:var(--muted); }
+  input[type=password], input[type=text] { width:100%; font:inherit; padding:12px 14px; border-radius:12px; color:var(--cream); background:rgba(0,0,0,.3); border:1px solid rgba(201,166,107,.55); }
+  .drop { display:grid; place-items:center; gap:6px; min-height:170px; padding:18px; border-radius:18px; text-align:center; cursor:pointer; border:2px dashed rgba(201,166,107,.6); background:rgba(0,0,0,.22); }
+  .drop.over { background:rgba(201,166,107,.2); border-color:var(--gold); }
+  .drop b { font-size:1.05rem; } .drop span { color:var(--muted); font-size:.92rem; }
+  .drop img { max-width:100%; max-height:260px; border-radius:12px; }
+  button { font:inherit; font-weight:700; cursor:pointer; padding:12px 22px; border-radius:999px; border:1px solid var(--gold); color:var(--deep); background:var(--gold); }
+  button.ghost { color:var(--cream); background:transparent; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  #status { min-height:1.6em; margin:10px 2px 0; } .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th,td { padding:8px 10px; text-align:start; border-bottom:1px solid rgba(201,166,107,.16); } thead th { color:var(--gold); font-size:.82rem; white-space:nowrap; }
+  .alts { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .chip { padding:3px 10px; font-size:.82rem; font-weight:600; color:var(--cream); background:rgba(201,166,107,.22); border:1px solid var(--line); }
+  td input { width:100%; min-width:190px; padding:6px 8px; font-size:.98rem; }
+  td.t { direction:ltr; font-variant-numeric:tabular-nums; } tr.unv td { background:rgba(240,179,90,.1); }
+  .hidden { display:none !important; }
+  ol.how { margin:0; padding-inline-start:1.3em; color:var(--muted); } ol.how li { margin:2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/results">&rarr; صفحة النتائج · Results</a>
+  <h1>رفع نتائج من لقطة شاشة أو ملف PDF</h1>
+  <p class="sub">Upload a results screenshot or the official results PDF</p>
+
+  <section class="card" aria-label="كيف أستخدمها">
+    <ol class="how">
+      <li>الصق لقطة الشاشة (Ctrl/⌘ + V) أو اسحبها إلى المربع أو اضغط لاختيارها. يجب أن يظهر الجدول بصفوفه (يفضّل مع صف العناوين).</li>
+      <li>أو ارفع ملف النتائج الرسمي PDF (جدول «Ranking - OFFICIAL RESULT»): يُقرأ نصه مباشرةً وبدقة كاملة، وتُضاف نتائجه أو تُحدَّث في الصفحة.</li>
+      <li>اضغط «معالجة»؛ تظهر النتائج في الصفحة خلال ثوانٍ.</li>
+      <li>الصفوف المظللة بالأصفر غير مؤكدة: أعد الرفع بلقطة أوضح أو احذف الرفع.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <label for="token">رمز الرفع <small>· Upload token (saved in this browser)</small></label>
+    <input id="token" type="password" autocomplete="off" placeholder="••••••••">
+  </section>
+
+  <section class="card">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="اختيار لقطة شاشة">
+      <div id="hint"><b>الصق أو اسحب لقطة الشاشة أو ملف PDF هنا</b><br><span>Paste, drop or click to choose a screenshot or the results PDF · PNG / JPG / WebP / PDF</span></div>
+      <div id="pdfname" class="hidden"><b></b><br><span>PDF</span></div>
+      <img id="preview" class="hidden" alt="معاينة لقطة الشاشة">
+    </div>
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" class="hidden">
+    <label for="round" style="margin-top:12px">اسم الشوط <small>· Round name (optional: use it when the title is not in the screenshot)</small></label>
+    <input id="round" type="text" maxlength="120" placeholder="Emirates Falcon Racing International Cup - Jeer Shaheen Farkh">
+    <div class="row">
+      <button id="go" disabled>معالجة · Process</button>
+      <button id="clear" class="ghost hidden">مسح</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="result" class="card hidden" aria-live="polite">
+    <strong id="title"></strong>
+    <div class="scroll"><table><thead><tr><th>المركز</th><th>الاسم</th><th>الحلقة</th><th>الزمن</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="sub" style="margin:8px 0 0;direction:rtl;color:var(--muted)">يمكنك تصحيح أي اسم مباشرةً في الجدول ثم الضغط على «حفظ التعديلات»: لن يُستبدل تصحيحك عند إعادة رفع الصورة.</p>
+    <div class="row"><button id="accept" class="ghost hidden" title="يعتمد الأسماء المعروضة في الصفوف غير المؤكدة بعد مراجعتها">اعتماد كل الأسماء المعروضة</button><button id="save" class="hidden">حفظ التعديلات</button><a href="/results#live">عرض صفحة النتائج ←</a><button id="del" class="ghost">حذف هذا الرفع</button></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const MAX = 4.4 * 1024 * 1024;
+  let blob = null, lastId = null;
+  $('token').value = localStorage.getItem('mawrooth.upload-token') || '';
+  const say = (msg, cls = '') => { $('status').textContent = msg; $('status').className = cls; };
+
+  async function setFile(f) {
+    const isPdf = f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''));
+    if (!f || (!isPdf && !/^image\/(png|jpe?g|webp)$/.test(f.type))) return say('اختر صورة PNG أو JPG أو WebP أو ملف PDF · choose a PNG, JPG, WebP image or a PDF', 'bad');
+    if (isPdf && f.size > MAX) return say('ملف PDF أكبر من 4.4 ميغابايت · the PDF is over 4.4 MB', 'bad');
+    blob = isPdf || f.size <= MAX ? f : await shrink(f);              // big screenshots are re-encoded to fit the 4.5 MB limit
+    if (isPdf) { $('pdfname').firstElementChild.textContent = '📄 ' + (f.name || 'results.pdf'); $('pdfname').classList.remove('hidden'); $('preview').classList.add('hidden'); }
+    else { $('preview').src = URL.createObjectURL(blob); $('preview').classList.remove('hidden'); $('pdfname').classList.add('hidden'); }
+    $('hint').classList.add('hidden');
+    $('go').disabled = false; $('clear').classList.remove('hidden'); $('result').classList.add('hidden'); say('');
+  }
+  async function shrink(f) {
+    const bmp = await createImageBitmap(f); let w = bmp.width, h = bmp.height; const s = Math.min(1, 2600 / Math.max(w, h)); w = Math.round(w * s); h = Math.round(h * s);
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92));
+  }
+  $('drop').addEventListener('click', () => $('file').click());
+  $('drop').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+  $('file').addEventListener('change', (e) => setFile(e.target.files[0]));
+  ['dragenter', 'dragover'].forEach((t) => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((t) => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
+  $('drop').addEventListener('drop', (e) => setFile(e.dataTransfer.files[0]));
+  document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files ?? [])][0]; if (f) setFile(f); });
+  $('clear').addEventListener('click', () => { blob = null; $('preview').classList.add('hidden'); $('pdfname').classList.add('hidden'); $('hint').classList.remove('hidden'); $('go').disabled = true; $('clear').classList.add('hidden'); $('result').classList.add('hidden'); say(''); });
+
+  // The reader's "try a larger screenshot" is not about quality: it could not find the rows of this board's layout.
+  const reason = (e) => /rows could not be separated|no results board found/.test(e || '')
+    ? 'لم يتعرّف القارئ على تصميم هذه اللوحة، والمشكلة ليست في جودة الصورة. أرسل اللقطة ليُضاف الشوط يدوياً · The reader does not recognise this board layout; the image quality is fine. Send the screenshot and the round will be added by hand.'
+    : e;
+  const call = (path, init) => fetch(path, { ...init, headers: { 'x-upload-token': $('token').value.trim(), ...(init?.headers ?? {}) } }).then(async (r) => ({ r, j: await r.json().catch(() => ({})) }));
+
+  $('go').addEventListener('click', async () => {
+    if (!$('token').value.trim()) return say('أدخل رمز الرفع · enter the upload token', 'bad');
+    localStorage.setItem('mawrooth.upload-token', $('token').value.trim());
+    $('go').disabled = true; say('جارٍ قراءة الملف… قد يستغرق ذلك نصف دقيقة · reading the file…');
+    try {
+      const { r, j } = await call('/api/upload?title=' + encodeURIComponent($('round').value.trim()), { method: 'POST', body: blob, headers: { 'content-type': 'application/octet-stream' } });
+      if (!r.ok || !j.ok) { say(reason(j.error) || 'تعذّرت المعالجة · processing failed', 'bad'); return; }
+      lastId = j.id; $('title').textContent = (j.title || '') + (j.duplicate ? ' — هذه الصورة مرفوعة سابقاً' : '');
+      $('rows').replaceChildren(...j.rows.map((x, i) => { const tr = document.createElement('tr'); if (!x.verified) tr.className = 'unv';
+        const cell = (v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.append(v); return td; };
+        const inp = Object.assign(document.createElement('input'), { type: 'text', value: x.name || '', dir: 'auto' });
+        inp.dataset.pos = i + 1; inp.dataset.orig = x.name || ''; inp.setAttribute('aria-label', 'الاسم، الصف ' + (i + 1));
+        inp.addEventListener('input', () => $('save').classList.toggle('hidden', ![...document.querySelectorAll('#rows input')].some((n) => n.value.trim() !== n.dataset.orig)));
+        const nameCell = cell(inp);
+        if (!x.verified && x.alts && x.alts.length) {          // the other reader's version: one tap to use it
+          const box = document.createElement('div'); box.className = 'alts';
+          for (const a of x.alts) { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'chip', textContent: a }); b.title = 'استخدام هذا الاسم';
+            b.addEventListener('click', () => { inp.value = a; inp.dispatchEvent(new Event('input')); }); box.append(b); }
+          nameCell.append(box);
+        }
+        tr.append(cell(i + 1), nameCell, cell(x.ring || ''), cell(String(x.time ?? ''), 't'), cell(x.verified ? '✓' : '⚠')); return tr; }));
+      $('accept').classList.toggle('hidden', !j.rows.some((x) => !x.verified));
+      $('save').classList.add('hidden');
+      $('result').classList.remove('hidden');
+      j.unverified ? say(j.unverified + ' صف غير مؤكد (مظلل): أعد الرفع بلقطة أوضح · ' + j.unverified + ' uncertain row(s)', 'warn') : say('تمت المعالجة وأُضيفت النتائج ✓ · added to the results page', 'ok');
+    } catch { say('تعذّر الاتصال · network error', 'bad'); } finally { $('go').disabled = !blob; }
+  });
+  $('save').addEventListener('click', async () => {
+    const dirty = [...document.querySelectorAll('#rows input')].filter((n) => n.value.trim() !== n.dataset.orig);
+    $('save').disabled = true; let ok = 0;
+    for (const n of dirty) {
+      const { j } = await call('/api/correct?id=' + lastId + '&pos=' + n.dataset.pos + '&name=' + encodeURIComponent(n.value.trim()), { method: 'POST' });
+      if (j.ok) { ok++; n.dataset.orig = n.value.trim(); n.closest('tr').className = ''; n.closest('tr').lastElementChild.textContent = '✓'; }
+    }
+    say(ok === dirty.length ? 'حُفظت ' + ok + ' تعديلات ✓ · saved' : 'تعذّر حفظ بعض التعديلات · some edits failed', ok === dirty.length ? 'ok' : 'bad');
+    $('save').disabled = false; $('save').classList.toggle('hidden', ok === dirty.length);
+  });
+  $('accept').addEventListener('click', async () => {
+    const rows = [...document.querySelectorAll('#rows tr.unv')];
+    if (!rows.length || !confirm('اعتماد ' + rows.length + ' اسماً كما هي معروضة الآن؟ راجعها أولاً.')) return;
+    $('accept').disabled = true; let ok = 0;
+    for (const tr of rows) {
+      const n = tr.querySelector('input'); if (!n.value.trim()) continue;
+      const { j } = await call('/api/correct?id=' + lastId + '&pos=' + n.dataset.pos + '&name=' + encodeURIComponent(n.value.trim()), { method: 'POST' });
+      if (j.ok) { ok++; n.dataset.orig = n.value.trim(); tr.className = ''; tr.lastElementChild.textContent = '✓'; tr.querySelectorAll('.alts').forEach((a) => a.remove()); }
+    }
+    say('اعتُمد ' + ok + ' اسماً ✓ · approved', ok === rows.length ? 'ok' : 'warn'); $('accept').disabled = false; $('accept').classList.toggle('hidden', !document.querySelector('#rows tr.unv'));
+  });
+  $('del').addEventListener('click', async () => {
+    if (!lastId || !confirm('حذف هذا الرفع من النتائج؟')) return;
+    const { j } = await call('/api/delete?id=' + lastId, { method: 'POST' });
+    say(j.ok ? 'تم الحذف' : (j.error || 'تعذّر الحذف'), j.ok ? 'ok' : 'bad'); if (j.ok) $('result').classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>

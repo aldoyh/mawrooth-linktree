@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#241510">
+    <title>Traditional Crafts · قريباً · Coming soon</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --deep:#241510; --gold:#C9A66B; --cream:#F7ECD9; }
+        * { box-sizing: border-box; }
+        body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+               font-family:'Cairo',sans-serif; color:var(--cream); line-height:1.7;
+               background: radial-gradient(ellipse at top, #4a2a1a 0%, var(--deep) 60%) fixed; }
+        main { width:100%; max-width:560px; text-align:center; padding:36px 24px 28px; border-radius:24px;
+               background:rgba(36,21,16,.72); border:1px solid rgba(201,166,107,.35); box-shadow:0 18px 50px rgba(0,0,0,.45); }
+        img { max-height:110px; width:auto; margin:0 auto 20px; display:block; filter:drop-shadow(0 6px 16px rgba(0,0,0,.6)); }
+        .icon { width:64px; height:64px; margin:0 auto 14px; display:grid; place-items:center; font-size:28px;
+                color:var(--gold); border:1px solid rgba(201,166,107,.5); border-radius:50%; }
+        h1 { margin:0; font-size:1.9rem; font-weight:800; }
+        h1 + p { margin:2px 0 0; font-family:'Amiri',serif; font-size:1.25rem; color:var(--gold); direction:ltr; }
+        .soon { display:inline-block; margin:22px 0 8px; padding:4px 18px; border-radius:999px; font-weight:700;
+                background:var(--gold); color:var(--deep); letter-spacing:.02em; }
+        p.note { margin:6px 0; color:#e8dcc3; }
+        p.note[lang=en] { direction:ltr; font-size:.95rem; opacity:.9; }
+        nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:26px; }
+        a { color:var(--cream); text-decoration:none; padding:9px 18px; border-radius:999px; font-weight:600;
+            border:1px solid rgba(201,166,107,.45); background:rgba(36,21,16,.6); }
+        a:hover, a:focus-visible { background:var(--gold); color:var(--deep); outline:none; }
+        a:focus-visible { box-shadow:0 0 0 3px rgba(247,236,217,.6); }
+    </style>
+</head>
+<body>
+    <main>
+        <img src="/assets/bg/mawroothbh-logo.webp" alt="" width="165" height="110">
+        <div class="icon" aria-hidden="true">&#9733;</div>
+        <h1>الحرف التراثية</h1>
+        <p lang="en">Traditional Crafts</p>
+        <span class="soon">قريباً · Coming soon</span>
+        <p class="note" lang="ar">نعمل على تجهيز هذا القسم، وسيكون متاحاً هنا قريباً. تابعونا على حساباتنا لمعرفة آخر المستجدات.</p>
+        <p class="note" lang="en">We are preparing this section and it will be available here soon. Follow our accounts for the latest news.</p>
+        <nav aria-label="Links">
+            <a href="/">الرئيسية · Home</a>
+            <a href="/results">النتائج · Results</a>
+            <a href="https://instagram.com/mawroothbh" rel="noopener">Instagram</a>
+            <a href="https://youtube.com/@mawroothbh" rel="noopener">YouTube</a>
+        </nav>
+    </main>
+</body>
+</html>
